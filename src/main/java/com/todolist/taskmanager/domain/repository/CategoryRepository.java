@@ -1,0 +1,14 @@
+package com.todolist.taskmanager.domain.repository;
+
+import com.todolist.taskmanager.domain.model.Category;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface CategoryRepository {
+    Category save(Category category);
+    Optional<Category> findById(Long id);
+    Optional<Category> findByOwnerIdAndName(Long ownerId, String name); // Para unicidade
+    List<Category> findAllByOwnerId(Long ownerId);
+    void deleteById(Long id);
+}
